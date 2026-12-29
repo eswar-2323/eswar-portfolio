@@ -4,7 +4,18 @@ import Image from 'next/image';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowDownRight, ArrowUpRight, Github, Linkedin, Mail, Phone, MessageCircle, Menu, Pause, Play, RotateCcw, X } from 'lucide-react';
 
-const projects = [
+type Project = {
+  number: string;
+  type: string;
+  title: string;
+  description: string;
+  points: string[];
+  stack: string[];
+  url?: string;
+  linkLabel?: string;
+};
+
+const projects: Project[] = [
   {
     number: '01', type: 'CLOUD ENGINEERING', title: 'Serverless Asynchronous Processing System',
     description: 'A decoupled, API-driven job processing workflow built with managed AWS services to handle background tasks and track execution status.',
@@ -17,9 +28,25 @@ const projects = [
     points: ['Integrated GitHub REST API to retrieve profile and repository data.', 'Processed developer activity and repository metadata with Python.', 'Visualized language distribution, contribution trends and repository growth.', 'Built an interactive dashboard for profile-level exploration.'],
     stack: ['Python', 'Streamlit', 'Plotly', 'GitHub REST API'],
   },
+  {
+    number: '03', type: 'WEB DEVELOPMENT', title: 'Aaha Restaurant — Interactive Website',
+    description: 'A cinematic restaurant website concept for Aaha Restaurant in Rajam, designed to make exploring its food and menu an engaging digital experience.',
+    points: ['Created an interactive dish showcase with drag-to-explore controls.', 'Designed a filterable menu with dish photos, prices and categories.', 'Added motion, responsive layouts and clear navigation.', 'Included the restaurant story and visit-planning interface.'],
+    stack: ['Interactive UI', 'Responsive Web', 'Motion Design', 'Menu Design'],
+    url: 'https://aaha-cinematic-dining-demo.solidporcupine64.chatgpt.site/',
+    linkLabel: 'VIEW LIVE DEMO',
+  },
+  {
+    number: '04', type: 'WEB DEVELOPMENT', title: 'Yedukondalu Kirana Stores',
+    description: 'A bilingual business website for a local grocery and wholesale store in Locherla, helping customers explore products and enquire about orders and function supplies.',
+    points: ['Built an English and Telugu interface with searchable grocery categories.', 'Added a WhatsApp grocery-list ordering flow.', 'Designed a bulk enquiry form and showcased function services.', 'Published the website on Cloudflare Workers with responsive layouts.'],
+    stack: ['Responsive Web', 'Bilingual UI', 'WhatsApp Integration', 'Cloudflare Workers'],
+    url: 'https://yedukondalu-kirana.mamidipakaeswar.workers.dev/',
+    linkLabel: 'VISIT LIVE WEBSITE',
+  },
 ];
 
-const skills = ['Python', 'SQL', 'C · Basic', 'MySQL', 'PostgreSQL', 'AWS', 'EC2', 'S3', 'Route 53', 'CloudWatch', 'Power BI', 'Tableau', 'Git', 'GitHub', 'DBMS', 'OOP', 'Data Structures'];
+const skills = ['HTML', 'CSS', 'JavaScript', 'Next.js', 'Responsive Design', 'Python', 'SQL', 'C · Basic', 'MySQL', 'PostgreSQL', 'AWS', 'EC2', 'S3', 'Route 53', 'CloudWatch', 'Cloudflare Workers', 'Power BI', 'Tableau', 'Git', 'GitHub', 'DBMS', 'OOP', 'Data Structures'];
 const agents = [
   { name: 'SCOUT', color: '#ff4b42', x: 11, y: 17 }, { name: 'LAYOUT', color: '#65a9ff', x: 82, y: 24 },
   { name: 'TYPESET', color: '#d7a4ff', x: 18, y: 74 }, { name: 'MOTION', color: '#ffc36a', x: 78, y: 72 },
@@ -147,29 +174,29 @@ export default function Home() {
         <div className="hero-copy build-in" data-build="type">
           <p className="handwritten">Hello, I&apos;m</p>
           <h1>MAMIDIPAKA<br/><span>ESWARA RAO</span><em>.</em></h1>
-          <p className="role">AI &amp; DATA SCIENCE STUDENT</p>
-          <p className="hero-bio">Building practical solutions at the intersection of data, cloud and intelligent systems.</p>
+          <p className="role">WEB DEVELOPER · AI &amp; DATA SCIENCE STUDENT</p>
+          <p className="hero-bio">Building responsive websites, interactive data solutions and scalable cloud applications.</p>
           <a className="button-primary" href="#work">EXPLORE MY WORK <ArrowDownRight size={16}/></a>
           <p className="based">BASED IN <strong>ANDHRA PRADESH, INDIA</strong></p>
         </div>
         <div className="hero-stats build-in" data-build="pop">
           <div><strong>9.28<span>/10</span></strong><small>ACADEMIC CGPA</small></div>
-          <div><strong>02</strong><small>FEATURED PROJECTS</small></div>
+          <div><strong>{String(projects.length).padStart(2, '0')}</strong><small>FEATURED PROJECTS</small></div>
           <div><strong>2027</strong><small>GRADUATION YEAR</small></div>
         </div>
         <div className="hero-bottom"><span>SCROLL TO EXPLORE</span><span className="scroll-line"/><span>01 — 05</span></div>
       </section>
 
       <section className="section work-section" id="work">
-        <div className="section-heading"><div><p className="eyebrow">01 / SELECTED WORK</p><h2>Work that<br/><span>moves things.</span></h2></div><p className="section-aside">A selection of projects where I turn technical ideas into useful, working systems.</p></div>
-        <div className="work-list">{projects.map((p) => <article className="project-card" key={p.number} data-build="pop"><div className="project-top"><span>{p.number} / {p.type}</span><ArrowUpRight size={20}/></div><h3>{p.title}</h3><p className="project-desc">{p.description}</p><ul>{p.points.map((point) => <li key={point}>{point}</li>)}</ul><div className="chips">{p.stack.map((s) => <span key={s}>{s}</span>)}</div></article>)}</div>
+        <div className="section-heading"><div><p className="eyebrow">01 / SELECTED WORK</p><h2>Work that<br/><span>moves things.</span></h2></div><p className="section-aside">A selection of websites, data tools and cloud projects where I turn ideas into useful, working experiences.</p></div>
+        <div className="work-list">{projects.map((p) => <article className="project-card" key={p.number} data-build="pop"><div className="project-top"><span>{p.number} / {p.type}</span><ArrowUpRight size={20} aria-hidden="true"/></div><h3>{p.title}</h3><p className="project-desc">{p.description}</p><ul>{p.points.map((point) => <li key={point}>{point}</li>)}</ul><div className="chips">{p.stack.map((s) => <span key={s}>{s}</span>)}</div>{p.url && <a className="project-link" href={p.url} target="_blank" rel="noopener noreferrer" aria-label={`${p.linkLabel ?? 'View project'}: ${p.title} (opens in a new tab)`}>{p.linkLabel ?? 'VIEW PROJECT'} <ArrowUpRight size={15} aria-hidden="true"/></a>}</article>)}</div>
       </section>
 
-      <section className="stack-section" id="stack"><div className="section-heading compact"><div><p className="eyebrow">02 / TOOLKIT</p><h2>My working <span>stack.</span></h2></div><p className="section-aside">Tools I use to query, build, analyze and ship.</p></div><div className="marquee"><div className="marquee-track">{[...skills, ...skills].map((s, i) => <span key={`${s}-${i}`}>{s}<b>✳</b></span>)}</div></div><div className="skill-grid">{[{t:'LANGUAGES',v:'Python · SQL · C (Basic)'},{t:'DATABASES',v:'MySQL · PostgreSQL · DBMS'},{t:'CLOUD',v:'AWS · EC2 · S3 · Route 53 · CloudWatch'},{t:'ANALYTICS & TOOLS',v:'Power BI · Tableau · Git · GitHub'},{t:'FOUNDATIONS',v:'OOP · Data Structures · Problem Solving'}].map((s) => <div className="skill-row" key={s.t}><span>{s.t}</span><strong>{s.v}</strong></div>)}</div></section>
+      <section className="stack-section" id="stack"><div className="section-heading compact"><div><p className="eyebrow">02 / TOOLKIT</p><h2>My working <span>stack.</span></h2></div><p className="section-aside">Tools I use to query, build, analyze and ship.</p></div><div className="marquee"><div className="marquee-track">{[...skills, ...skills].map((s, i) => <span key={`${s}-${i}`}>{s}<b>✳</b></span>)}</div></div><div className="skill-grid">{[{t:'WEB DEVELOPMENT',v:'HTML · CSS · JavaScript · Next.js · Responsive Design'},{t:'LANGUAGES',v:'Python · SQL · C (Basic)'},{t:'DATABASES',v:'MySQL · PostgreSQL · DBMS'},{t:'CLOUD',v:'AWS · EC2 · S3 · Route 53 · CloudWatch · Cloudflare Workers'},{t:'ANALYTICS & TOOLS',v:'Power BI · Tableau · Git · GitHub'},{t:'FOUNDATIONS',v:'OOP · Data Structures · Problem Solving'}].map((s) => <div className="skill-row" key={s.t}><span>{s.t}</span><strong>{s.v}</strong></div>)}</div></section>
 
       <section className="section record-section" id="record"><div className="section-heading compact"><div><p className="eyebrow">03 / THE RECORD</p><h2>Learning in <span>motion.</span></h2></div><p className="section-aside">The foundations, milestones and learning that shape how I work.</p></div><div className="timeline"><div className="timeline-item"><span className="timeline-date">JUL 2023 — MAY 2027</span><div><h3>B.Tech · Artificial Intelligence &amp; Data Science</h3><p>KL University · Guntur</p><strong className="highlight">CGPA 9.28 / 10</strong></div><span className="timeline-mark"/></div><div className="timeline-item"><span className="timeline-date">JUL 2021 — MAY 2023</span><div><h3>Intermediate</h3><p>Narayana Junior College</p><strong className="highlight">965 / 1000</strong></div><span className="timeline-mark"/></div><div className="timeline-item"><span className="timeline-date">JUN 2020 — MAY 2021</span><div><h3>Secondary School Certificate</h3><p>Narayana EM School</p><strong className="highlight">581 / 600</strong></div><span className="timeline-mark"/></div></div><div className="cert-row"><span className="eyebrow">CERTIFICATIONS</span><div><span>AWS Cloud Practitioner Certification</span><span>Cambridge English · CEFR B2</span></div></div></section>
 
-      <section className="about-section" id="about"><div className="about-label"><p className="eyebrow">04 / A LITTLE ABOUT ME</p><span>THE PERSON BEHIND THE BUILDS</span></div><div className="about-content"><h2>Curious by nature.<br/><span>Practical by design.</span></h2><p>I&apos;m Mamidipaka Eswara Rao, an Artificial Intelligence and Data Science student at KL University, specializing in Cloud and Edge Computing.</p><p>I enjoy building real-world solutions—from serverless cloud workflows to interactive analytics tools. I&apos;m interested in how data, cloud infrastructure and intelligent systems can work together to solve meaningful problems.</p><div className="principles"><div><b>01</b><span>Stay curious</span></div><div><b>02</b><span>Build with purpose</span></div><div><b>03</b><span>Keep it clear</span></div><div><b>04</b><span>Learn by doing</span></div></div></div></section>
+      <section className="about-section" id="about"><div className="about-label"><p className="eyebrow">04 / A LITTLE ABOUT ME</p><span>THE PERSON BEHIND THE BUILDS</span></div><div className="about-content"><h2>Curious by nature.<br/><span>Practical by design.</span></h2><p>I&apos;m Mamidipaka Eswara Rao, a web developer and Artificial Intelligence and Data Science student at KL University, specializing in Cloud and Edge Computing.</p><p>I enjoy building real-world solutions—from responsive business websites for restaurants and local shops to serverless cloud workflows and interactive analytics tools. I focus on practical design, useful features and accessible digital experiences.</p><div className="principles"><div><b>01</b><span>Stay curious</span></div><div><b>02</b><span>Build with purpose</span></div><div><b>03</b><span>Keep it clear</span></div><div><b>04</b><span>Learn by doing</span></div></div></div></section>
 
       <section className="contact-section" id="contact">
         <p className="eyebrow">05 / HAVE A GOOD ONE IN MIND?</p>
@@ -189,7 +216,7 @@ export default function Home() {
             <a href="https://github.com/eswar-2323" target="_blank" rel="noreferrer"><Github size={16}/> GITHUB <ArrowUpRight size={12}/></a>
             <a href="mailto:2300080363aids@gmail.com"><Mail size={16}/> EMAIL <ArrowUpRight size={12}/></a>
           </div>
-          <span className="social-note">OPEN TO OPPORTUNITIES &amp; COLLABORATIONS</span>
+          <span className="social-note">OPEN TO WEB PROJECTS, OPPORTUNITIES &amp; COLLABORATIONS</span>
         </div>
       </section>
 
