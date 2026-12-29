@@ -201,12 +201,12 @@ export default function Home() {
       <section className="contact-section" id="contact">
         <p className="eyebrow">05 / HAVE A GOOD ONE IN MIND?</p>
         <h2>Let&apos;s make<br/><span>it happen.</span></h2>
-        <a className="contact-card" href="mailto:2300080363aids@gmail.com">
-          <div><small>PRIMARY EMAIL · OPPORTUNITIES &amp; COLLABORATIONS</small><strong>2300080363aids@gmail.com</strong></div>
+        <a className="contact-card" href="mailto:mamidipakaeswar@gmail.com">
+          <div><small>PRIMARY EMAIL · OPPORTUNITIES &amp; COLLABORATIONS</small><strong>mamidipakaeswar@gmail.com</strong></div>
           <span className="contact-arrow"><ArrowUpRight/></span>
         </a>
         <div className="contact-details">
-          <a href="mailto:mamidipakaeswar@gmail.com"><Mail size={16}/><span><small>ALTERNATE EMAIL</small>mamidipakaeswar@gmail.com</span><ArrowUpRight size={15}/></a>
+          <a href="mailto:2300080363aids@gmail.com"><Mail size={16}/><span><small>ALTERNATE EMAIL</small>2300080363aids@gmail.com</span><ArrowUpRight size={15}/></a>
           <a href="tel:+919014197893"><Phone size={16}/><span><small>PHONE</small>+91 90141 97893</span><ArrowUpRight size={15}/></a>
           <a href="https://wa.me/919014197893" target="_blank" rel="noreferrer"><MessageCircle size={16}/><span><small>WHATSAPP</small>Message me</span><ArrowUpRight size={15}/></a>
         </div>
@@ -214,7 +214,7 @@ export default function Home() {
           <div className="social-links">
             <a href="https://www.linkedin.com/in/mamidipaka-eswara-rao-364541285/" target="_blank" rel="noreferrer"><Linkedin size={16}/> LINKEDIN <ArrowUpRight size={12}/></a>
             <a href="https://github.com/eswar-2323" target="_blank" rel="noreferrer"><Github size={16}/> GITHUB <ArrowUpRight size={12}/></a>
-            <a href="mailto:2300080363aids@gmail.com"><Mail size={16}/> EMAIL <ArrowUpRight size={12}/></a>
+            <a href="mailto:mamidipakaeswar@gmail.com"><Mail size={16}/> EMAIL <ArrowUpRight size={12}/></a>
           </div>
           <span className="social-note">OPEN TO WEB PROJECTS, OPPORTUNITIES &amp; COLLABORATIONS</span>
         </div>
